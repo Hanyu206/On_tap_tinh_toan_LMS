@@ -1904,6 +1904,220 @@ table.cs-table tr:last-child td { border-bottom: 0; }
 }
 .admin-shake { animation: admin-shake .32s ease; }
 
+/* Admin Login Pill (Lucian #427 style) */
+.u427-wrap {
+  padding: 22px 22px 18px;
+  gap: 8px;
+  overflow: visible;
+}
+.u427-fm {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 54px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 16px;
+  background: var(--ux-surface-2);
+  box-shadow: 0 0 0 1px var(--ux-line-2), 0 1px 2px var(--ux-shadow), 0 16px 34px -22px var(--ux-shadow-strong);
+  transition: box-shadow .25s var(--ux-ease), background-color .25s var(--ux-ease);
+}
+.u427-fm:focus-within {
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1.5px var(--ux-accent), 0 0 0 5px var(--ux-accent-soft), 0 16px 34px -22px var(--ux-shadow-strong);
+}
+.u427-fm.is-bad {
+  box-shadow: 0 0 0 1.5px var(--ux-danger), 0 0 0 5px color-mix(in srgb, var(--ux-danger) 16%, transparent);
+  animation: u427-shake .42s cubic-bezier(.36, .07, .19, .97);
+}
+@keyframes u427-shake {
+  15%, 55% { transform: translateX(-5px); }
+  35%, 75% { transform: translateX(5px); }
+  90% { transform: translateX(-1px); }
+}
+.u427-fm label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.u427-in {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 14px;
+  color: var(--ux-ink);
+  transition: opacity .25s;
+}
+.u427-in::placeholder { color: var(--ux-ink-3); }
+.u427-ok {
+  position: absolute;
+  left: 16px;
+  right: 58px;
+  top: 50%;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ux-mint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(-50%) translateY(6px);
+  transition: opacity .3s, transform .45s var(--ux-ease);
+  pointer-events: none;
+}
+.u427-wrap.is-done .u427-in,
+.u427-wrap.is-done .u427-eye {
+  opacity: 0;
+  pointer-events: none;
+}
+.u427-wrap.is-done .u427-ok {
+  opacity: 1;
+  transform: translateY(-50%);
+  transition-delay: .22s;
+}
+.u427-eye {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ux-ink-3);
+  cursor: pointer;
+  transition: color .18s, background-color .18s, opacity .2s;
+}
+.u427-eye svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.u427-eye:hover { color: var(--ux-ink); background: var(--ux-surface-3); }
+.u427-go {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-size: 13.5px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: width .52s cubic-bezier(.3, 1.4, .5, 1), border-radius .52s, background-color .35s, transform .35s var(--ux-spring);
+}
+.u427-go:hover:not([aria-busy="true"]) { filter: brightness(1.06); }
+.u427-go:active { transform: scale(.94); }
+.u427-go span { transition: opacity .2s; }
+.u427-go[aria-busy="true"] span { opacity: 0; }
+.u427-go[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: u427-spin .7s linear infinite;
+}
+@keyframes u427-spin { to { transform: rotate(360deg); } }
+.u427-go svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  transition: stroke-dashoffset .35s var(--ux-ease) .2s;
+}
+.u427-wrap.is-done .u427-go {
+  width: 40px;
+  border-radius: 20px;
+  background: #22A06B;
+}
+.u427-wrap.is-done .u427-go span { opacity: 0; }
+.u427-wrap.is-done .u427-go svg { stroke-dashoffset: 0; }
+.u427-go:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+.u427-ms {
+  min-height: 18px;
+  margin: 0;
+  padding-left: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ux-danger);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .25s, transform .35s var(--ux-ease);
+}
+.u427-ms.is-on { opacity: 1; transform: none; }
+.u427-ms.is-ok { color: var(--ux-mint); }
+
+.u427-spark {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  opacity: 0;
+  pointer-events: none;
+}
+.u427-spark svg { width: 22px; height: 22px; fill: var(--ux-mint); }
+.u427-wrap.is-fly .u427-spark { animation: u427-fly .95s cubic-bezier(.35, .1, .3, 1) forwards; }
+.u427-wrap.is-fly .u427-spark.t1,
+.u427-wrap.is-fly .u427-spark.t2 { animation-name: u427-trail; }
+.u427-wrap.is-fly .u427-spark.t1 { animation-delay: .07s; }
+.u427-wrap.is-fly .u427-spark.t2 { animation-delay: .14s; }
+.u427-spark.t1::before,
+.u427-spark.t2::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--ux-accent);
+}
+.u427-spark.t2::before { width: 3px; height: 3px; margin: -1.5px; background: var(--ux-mint); }
+@keyframes u427-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0); }
+  18% { opacity: 1; transform: translate(-4px, -10px) scale(1.1) rotate(-18deg); }
+  60% { opacity: 1; transform: translate(24px, -52px) scale(.95) rotate(-32deg); }
+  100% { opacity: 0; transform: translate(48px, -84px) scale(.55) rotate(12deg); }
+}
+@keyframes u427-trail {
+  0% { opacity: 0; transform: translate(0, 0); }
+  22% { opacity: .85; transform: translate(-6px, -8px); }
+  65% { opacity: .45; transform: translate(20px, -44px); }
+  100% { opacity: 0; transform: translate(42px, -74px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u427-fm.is-bad, .u427-wrap.is-fly .u427-spark { animation: none !important; }
+  .u427-go, .u427-go svg, .u427-ok { transition: none !important; }
+}
+
 /* Confirm Delete Dialog (Lucian #436 animated trash icon) */
 .u436-backdrop {
   position: fixed;

@@ -601,25 +601,27 @@
         <button type="button" class="subj-modal-close" id="btn-admin-modal-close" aria-label="Đóng">×</button>
       </div>
 
-      <!-- Màn đăng nhập -->
+      <!-- Màn đăng nhập (Lucian #427 morphing input pill) -->
       <div id="admin-login-pane">
-        <div class="subj-modal-body">
-          <div class="field">
+        <div class="subj-modal-body u427-wrap" id="admin-u427">
+          <form class="u427-fm" id="admin-login-form" novalidate>
             <label for="admin-pw-input">Mật khẩu Admin</label>
-            <div class="admin-pw-wrap">
-              <input type="password" id="admin-pw-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" />
-              <button type="button" class="admin-pw-eye" id="btn-admin-pw-eye" aria-label="Hiện/ẩn mật khẩu" title="Hiện/ẩn mật khẩu">
-                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.8 9s2.7-4.8 7.2-4.8S16.2 9 16.2 9s-2.7 4.8-7.2 4.8S1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="sm-feedback is-err hidden" id="admin-login-err" role="alert"></div>
-        </div>
-        <div class="subj-modal-foot">
-          <div class="subj-modal-foot-right">
-            <button type="button" class="btn btn-ghost" id="btn-admin-cancel">Hủy</button>
-            <button type="button" class="btn btn-primary" id="btn-admin-login">Đăng nhập</button>
-          </div>
+            <input class="u427-in" type="password" id="admin-pw-input" placeholder="Nhập mật khẩu Admin..." autocomplete="current-password" aria-describedby="admin-login-err" />
+            <span class="u427-ok" aria-hidden="true">Đã mở khóa quyền Admin</span>
+            <button type="button" class="u427-eye" id="btn-admin-pw-eye" aria-label="Hiện/ẩn mật khẩu" title="Hiện/ẩn mật khẩu">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.8 9s2.7-4.8 7.2-4.8S16.2 9 16.2 9s-2.7 4.8-7.2 4.8S1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/></svg>
+            </button>
+            <button class="u427-go" id="btn-admin-login" type="submit">
+              <span>Mở</span>
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4.5 9.4 3 3 6-6.6"/></svg>
+            </button>
+            <span class="u427-spark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.8L21 11.5l-6.8 2.2L12 20.5l-2.2-6.8L3 11.5l6.8-2.2z"/></svg>
+            </span>
+            <span class="u427-spark t1" aria-hidden="true"></span>
+            <span class="u427-spark t2" aria-hidden="true"></span>
+          </form>
+          <p class="u427-ms" id="admin-login-err" role="status" aria-live="polite"></p>
         </div>
       </div>
 

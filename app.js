@@ -2436,6 +2436,40 @@
       syncGhUI();
     }
 
+    let loginBusy = false;
+    function resetLoginPill() {
+      loginBusy = false;
+      const wrap = $('#admin-u427');
+      const fm = $('#admin-login-form');
+      const go = $('#btn-admin-login');
+      const inp = $('#admin-pw-input');
+      const ms = $('#admin-login-err');
+      if (wrap) wrap.classList.remove('is-done', 'is-fly');
+      if (fm) fm.classList.remove('is-bad');
+      if (go) { go.removeAttribute('aria-busy'); go.disabled = false; }
+      if (inp) { inp.readOnly = false; inp.value = ''; inp.removeAttribute('aria-invalid'); inp.type = 'password'; }
+      if (ms) { ms.textContent = ''; ms.classList.remove('is-on', 'is-ok'); }
+    }
+
+    function setLoginMsg(text, bad) {
+      const fm = $('#admin-login-form');
+      const inp = $('#admin-pw-input');
+      const ms = $('#admin-login-err');
+      if (!ms || !fm || !inp) return;
+      ms.textContent = text || '';
+      ms.classList.toggle('is-on', !!text);
+      ms.classList.toggle('is-ok', !!text && !bad);
+      if (bad) {
+        inp.setAttribute('aria-invalid', 'true');
+        fm.classList.remove('is-bad');
+        void fm.offsetWidth;
+        fm.classList.add('is-bad');
+      } else {
+        inp.removeAttribute('aria-invalid');
+        fm.classList.remove('is-bad');
+      }
+    }
+
     function syncPane() {
       const unlocked = isAdmin();
       $('#admin-login-pane').classList.toggle('hidden', unlocked);
@@ -2446,8 +2480,7 @@
       if (unlocked) {
         renderCustomList();
       } else {
-        $('#admin-pw-input').value = '';
-        $('#admin-login-err').classList.add('hidden');
+        resetLoginPill();
       }
     }
 
@@ -2459,23 +2492,41 @@
     }
 
     function tryLogin() {
+      if (loginBusy) return;
       const inp = $('#admin-pw-input');
-      const err = $('#admin-login-err');
+      const go = $('#btn-admin-login');
+      const wrap = $('#admin-u427');
       const val = inp.value;
-      if (sha256Hex(val) === getAdminHash()) {
-        err.classList.add('hidden');
-        setAdminSession(true);
-        syncPane();
-      } else {
-        err.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
-        err.classList.remove('hidden');
-        const card = $('#admin-modal');
-        card.classList.remove('admin-shake');
-        void card.offsetWidth;
-        card.classList.add('admin-shake');
+      if (!val) {
+        setLoginMsg('Vui lòng nhập mật khẩu Admin.', true);
         inp.focus();
-        inp.select();
+        return;
       }
+      setLoginMsg('', false);
+      loginBusy = true;
+      go.setAttribute('aria-busy', 'true');
+      go.disabled = true;
+      const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => {
+        go.removeAttribute('aria-busy');
+        if (sha256Hex(val) === getAdminHash()) {
+          inp.readOnly = true;
+          wrap.classList.add('is-done', 'is-fly');
+          setLoginMsg('Xác thực thành công!', false);
+          setTimeout(() => {
+            loginBusy = false;
+            go.disabled = false;
+            setAdminSession(true);
+            syncPane();
+          }, rm ? 120 : 900);
+        } else {
+          loginBusy = false;
+          go.disabled = false;
+          setLoginMsg('Mật khẩu không đúng. Vui lòng thử lại.', true);
+          inp.focus();
+          inp.select();
+        }
+      }, rm ? 80 : 380);
     }
 
     function open() {
@@ -2513,12 +2564,14 @@
       const bd = backdrop();
       if (!bd) return;
       $('#btn-admin-modal-close').addEventListener('click', close);
-      $('#btn-admin-cancel').addEventListener('click', close);
       $('#btn-admin-done').addEventListener('click', close);
       bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
-      $('#btn-admin-login').addEventListener('click', tryLogin);
-      $('#admin-pw-input').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); tryLogin(); }
+      $('#admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        tryLogin();
+      });
+      $('#admin-pw-input').addEventListener('input', () => {
+        if ($('#admin-pw-input').getAttribute('aria-invalid')) setLoginMsg('', false);
       });
       $('#btn-admin-pw-eye').addEventListener('click', () => {
         const inp = $('#admin-pw-input');
