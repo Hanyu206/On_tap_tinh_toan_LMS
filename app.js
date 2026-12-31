@@ -443,7 +443,6 @@
     const kicker = $('#home-hero-kicker');
     const title = $('#home-hero-title');
     const desc = $('#home-hero-desc');
-    const alertBox = $('#home-bai5-alert');
     const secTitle = $('#home-section-title');
     const secSub = $('#home-section-sub');
 
@@ -453,7 +452,6 @@
       if (desc) {
         desc.innerHTML = 'Tổng hợp đầy đủ <strong>9 bài giảng</strong> gồm kho công thức có giải thích lỗi in PDF, ngân hàng câu hỏi lý thuyết đa dạng (chọn 1, chọn nhiều, nối/sắp xếp, điền từ) và bộ bài tập tính toán tự chấm từng bước.';
       }
-      if (alertBox) alertBox.classList.remove('hidden');
       if (secTitle) secTitle.textContent = 'Lộ trình 9 bài giảng';
       if (secSub) secSub.textContent = 'Chọn nhanh một bài để xem công thức hoặc làm đề';
     } else {
@@ -466,7 +464,6 @@
       if (desc) {
         desc.innerHTML = `Gồm <strong>${lessons.length} bài/chương</strong> · ${fCount} công thức · ${tCount} câu lý thuyết · ${eCount} câu hỏi thêm · ${cCount} bài tính toán. Bạn có thể bấm nút sửa ở menu <em>Môn học</em> để bổ sung dữ liệu bất cứ lúc nào.`;
       }
-      if (alertBox) alertBox.classList.add('hidden');
       if (secTitle) secTitle.textContent = `Lộ trình ${lessons.length} bài / chương`;
       if (secSub) secSub.textContent = 'Môn này đang lưu tạm trên máy bạn';
     }

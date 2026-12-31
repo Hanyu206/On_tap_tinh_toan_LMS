@@ -318,7 +318,7 @@ window.FORMULA_SECTIONS = [
   {
     lesson: 5,
     title: "Bài 5: Hệ xung áp – động cơ & Điều chỉnh tốc độ KĐB",
-    summary: "Tổng hợp từ bộ câu hỏi ôn tập Bài 5 (json/bai5.json) do file bài 5.pdf hiện đang trùng nội dung với Bài 6.pdf.",
+    summary: "Tổng hợp công thức điều khiển tốc độ động cơ một chiều bằng xung áp và động cơ không đồng bộ 3 pha.",
     cards: [
       {
         id: "f5_1",
@@ -329,7 +329,6 @@ window.FORMULA_SECTIONS = [
           "γ: độ rộng xung điện áp (tđ / Tck = tđ / (tđ + tn))",
           "ω0 = γU / (KΦđm): tốc độ không tải lý tưởng"
         ],
-        note: "File bài 5.pdf hiện trùng SHA-256 với Bài 6.pdf; phần công thức này được đối chiếu từ bộ câu hỏi json/bai5.json.",
         tags: ["xung áp", "gamma", "PWM", "chopper"]
       },
       {

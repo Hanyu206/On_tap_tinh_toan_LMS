@@ -33,7 +33,7 @@ window.LESSONS = [
     "code": "Bài 5",
     "title": "Hệ xung áp – động cơ & Điều chỉnh tốc độ KĐB",
     "pdf": "bài 5.pdf",
-    "tag": "Cần bổ sung PDF riêng"
+    "tag": "Lý thuyết + Tính toán"
   },
   {
     "id": 6,
