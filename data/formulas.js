@@ -318,36 +318,145 @@ window.FORMULA_SECTIONS = [
   {
     lesson: 5,
     title: "Bài 5: Hệ xung áp – động cơ & Điều chỉnh tốc độ KĐB",
-    summary: "Tổng hợp công thức điều khiển tốc độ động cơ một chiều bằng xung áp và động cơ không đồng bộ 3 pha.",
+    summary: "Đầy đủ công thức từ Bài 5.pdf (33 trang): hệ xung áp – ĐC1C, dòng biên liên tục IBLT, điều chỉnh điện áp/R rôto/công suất trượt/số đôi cực, vectơ không gian, luật U/f và biến tần nguồn áp.",
     cards: [
       {
         id: "f5_1",
-        name: "Hệ truyền động xung áp – động cơ một chiều",
-        eq: `U<sub>tb</sub> = γ · U &nbsp;&nbsp;|&nbsp;&nbsp; γ = <span class="frac"><span class="num">t<sub>đ</sub></span><span class="den">T<sub>ck</sub></span></span> ∈ [0; 1] &nbsp;&nbsp;|&nbsp;&nbsp; ω = <span class="frac"><span class="num">γU</span><span class="den">KΦ<sub>đm</sub></span></span> − <span class="frac"><span class="num">R<sub>Σ</sub></span><span class="den">(KΦ<sub>đm</sub>)<sup>2</sup></span></span> M`,
-        desc: "Đặc tính cơ là các đường thẳng song song chỉ đúng ở chế độ dòng liên tục. Van điều khiển không tiếp điểm (GTO, IGBT, Thyristor — không dùng Diode làm khóa điều khiển).",
+        name: "Hệ truyền động xung áp – ĐC1C (vùng dòng liên tục)",
+        eq: `U<sub>tb</sub> = γ · U &nbsp;|&nbsp; γ = <span class="frac"><span class="num">t<sub>1</sub></span><span class="den">T<sub>ck</sub></span></span> ∈ [0; 1] &nbsp;|&nbsp; ω = <span class="frac"><span class="num">γU</span><span class="den">KΦ<sub>đm</sub></span></span> − <span class="frac"><span class="num">R<sub>Σ</sub></span><span class="den">(KΦ<sub>đm</sub>)<sup>2</sup></span></span> M`,
+        desc: "Đặc tính cơ là họ đường thẳng song song chỉ đúng ở chế độ dòng liên tục vì |β|XA = (KΦđm)² / RΣ = const. Nếu bỏ qua Rb thì |β|XA = |β|TN > |β|F-Đ > |β|T-Đ.",
         vars: [
-          "γ: độ rộng xung điện áp (tđ / Tck = tđ / (tđ + tn))",
-          "ω0 = γU / (KΦđm): tốc độ không tải lý tưởng"
+          "γ: độ rộng xung điện áp (t1 / Tck = tđ / (tđ + tn))",
+          "ω′0 = γU / (KΦđm): tốc độ không tải lý tưởng giả tưởng",
+          "Van điều khiển hoàn toàn: IGBT (vài kW → chục kW), GTO (vài trăm kW), Tiristor (công suất rất lớn, bán điều khiển)"
         ],
-        tags: ["xung áp", "gamma", "PWM", "chopper"]
+        tags: ["xung áp", "gamma", "PWM", "chopper", "độ cứng"]
+      },
+      {
+        id: "f5_4",
+        name: "Phương trình dòng điện tức thời (hệ XA–Đ)",
+        eq: `i<sub>1</sub> = I<sub>1</sub> + (I<sub>bđ1</sub> − I<sub>1</sub>)e<sup>−t/T<sub>ư</sub></sup> &nbsp;|&nbsp; i<sub>2</sub> = I<sub>2</sub> + (I<sub>bđ2</sub> − I<sub>2</sub>)e<sup>−t/T<sub>ư</sub></sup>`,
+        desc: "Áp dụng với tần số đóng cắt f = 1/Tck = 200 ÷ 400 Hz rất lớn nên coi sức điện động E ≈ const trong 1 chu kỳ Tck. Có 3 chế độ dòng: liên tục, biên liên tục và gián đoạn.",
+        vars: [
+          "Khoảng t1 (GTO mở): U = E + Rư·i1 + Lư·di1/dt ⇒ I1 = (U − E) / Rư",
+          "Khoảng t2 (GTO khóa): 0 = E + Rư·i2 + Lư·di2/dt ⇒ I2 = −U / Rư (lưu ý PDF tr.3 in thiếu E ở I2)",
+          "Tư = Lư / Rư: hằng số thời gian điện từ mạch phần ứng"
+        ],
+        note: "Ở khoảng t2 khi khóa mở, dòng i2 chạy qua diode đệm D0 nhờ năng lượng tích lũy trong Lư nên thực tế giá trị xác lập là I2 = −E / Rư.",
+        tags: ["i1", "i2", "hằng số thời gian", "Tư", "xung áp"]
+      },
+      {
+        id: "f5_5",
+        name: "Dòng biên liên tục IBLT & vùng dòng gián đoạn",
+        eq: `I<sub>BLT</sub> = <span class="frac"><span class="num">I<sub>nm</sub> · γ(1 − γ)</span><span class="den">2T<sub>ư</sub></span></span> · T<sub>ck</sub> &nbsp;|&nbsp; ω<sub>BLT</sub> = <span class="frac"><span class="num">Uγ</span><span class="den">KΦ<sub>đm</sub></span></span> − <span class="frac"><span class="num">R<sub>Σ</sub></span><span class="den">KΦ<sub>đm</sub></span></span> I<sub>BLT</sub>`,
+        desc: "Xây dựng theo giả thiết i1, i2 tăng giảm tuyến tính (Tư ≫ Tck). Khi γ thay đổi từ 0 → 1, điểm biên B(ωBLT, IBLT) vạch thành cung elip.",
+        vars: [
+          "Inm = U / R; MBLT = KΦđm · IBLT",
+          "3 điểm đặc biệt: γ = 0 ⇒ IBLT = 0; γ = 1 ⇒ IBLT = 0; γ = 0,5 ⇒ IBLT = IBLTmax",
+          "Vùng dòng gián đoạn: tốc độ không tải lý tưởng ω0 = U / (KΦđm) (không phụ thuộc γ, trừ γ = 0)"
+        ],
+        tags: ["IBLT", "biên liên tục", "gián đoạn", "elip"]
+      },
+      {
+        id: "f5_6",
+        name: "Điều chỉnh điện áp ĐC KĐB & tổn thất rôto (CT 5.1–5.2)",
+        eq: `<span class="frac"><span class="num">M<sub>th,u</sub></span><span class="den">M<sub>th</sub></span></span> = (<span class="frac"><span class="num">U<sub>b</sub></span><span class="den">U<sub>đm</sub></span></span>)<sup>2</sup> &nbsp;|&nbsp; ΔP<sub>r</sub>* = (ω*)<sup>x</sup> · (1 − ω*)`,
+        desc: "Giữ nguyên tần số f1, dùng bộ biến đổi ĐAXC (thường là 2 thyristor song song ngược hoặc 1 triac mỗi pha). Không áp dụng cho rôto lồng sóc vì sth tự nhiên nhỏ; hợp với tải quạt gió, bơm li tâm.",
+        vars: [
+          "Khi ω = const: Mu* = ub*², với Mu* = Mu / Mgh",
+          "Tổn thất rôto: ΔPr = Mc(ω1 − ω) = Pcơ · s / (1 − s)",
+          "Phụ tải: Mc = Mcđm · (ω / ω1)^x (x = 0: tải hằng số; x = 1: tuyến tính; x = 2: quạt/bơm)"
+        ],
+        tags: ["ĐAXC", "Mth,u", "tổn thất rôto", "triac", "quạt gió"]
       },
       {
         id: "f5_2",
-        name: "Điều chỉnh điện trở mạch rôto bằng xung áp",
-        eq: `R<sub>tđ</sub> = γ · R<sub>0</sub> = <span class="frac"><span class="num">t<sub>đ</sub></span><span class="den">t<sub>đ</sub> + t<sub>n</sub></span></span> R<sub>0</sub> = <span class="frac"><span class="num">t<sub>đ</sub></span><span class="den">T</span></span> R<sub>0</sub>`,
-        desc: "Khi khóa T1 dẫn (đóng tắt điện trở R0), điện trở tương đương mạch rôto bằng 0; thay đổi thời gian đóng tđ và ngắt tn giúp điều chỉnh trơn giá trị điện trở rôto.",
-        vars: ["R0: điện trở phụ mạch một chiều sau chỉnh lưu rôto"],
-        tags: ["rôto", "điều chỉnh trơn", "xung áp"]
+        name: "Điều chỉnh trơn điện trở mạch rôto bằng xung áp (CT 5.3)",
+        eq: `R<sub>tđ</sub> = R<sub>0</sub> · <span class="frac"><span class="num">t<sub>đ</sub></span><span class="den">t<sub>đ</sub> + t<sub>n</sub></span></span> = R<sub>0</sub> · <span class="frac"><span class="num">t<sub>đ</sub></span><span class="den">T</span></span> = ρ · R<sub>0</sub>`,
+        desc: "Cầu diode CL chỉnh lưu áp rôto qua cuộn kháng lọc L tới R0 nối song song khóa T1. Khi T1 dẫn điện trở tương đương bằng 0; thay đổi tỷ số tđ/tn để điều chỉnh trơn điện trở.",
+        vars: [
+          "tn = Tck − tđ: thời gian ngắt khóa T1",
+          "ρ = γ = tđ / Tck: hệ số lấp đầy (từ 0 → 1)",
+          "Quy đổi Rtđ về mạch xoay chiều 3 pha rôto theo bảo toàn công suất"
+        ],
+        tags: ["rôto", "điều chỉnh trơn", "xung áp", "Rtđ", "5.3"]
+      },
+      {
+        id: "f5_7",
+        name: "Điều chỉnh công suất trượt — Sơ đồ nối tầng van (CT 5.4–5.12)",
+        eq: `ΔP<sub>s</sub> = M<sub>c</sub>(ω<sub>1</sub> − ω) = P<sub>đt</sub> · s &nbsp;|&nbsp; U<sub>d</sub> = <span class="frac"><span class="num">3√3</span><span class="den">π</span></span> U<sub>1m</sub> · <span class="frac"><span class="num">ω<sub>e</sub> − ω<sub>0</sub></span><span class="den">ω<sub>1</sub></span></span>`,
+        desc: "Tận dụng công suất trượt ΔPs thay vì tiêu tán thành nhiệt: chỉnh lưu áp rôto → lọc L → nghịch lưu phụ thuộc NL trả năng lượng về lưới. Góc mở nghịch lưu α = 90° ÷ 140°.",
+        vars: [
+          "Khi có tải (CT 5.6): Ud = (3√3/π)U1m·(ωe−ω0)/ω1 − (3/π)ωsLrσId − 2RrId",
+          "Độ trượt cơ bản không tải: s0 = (π / 3√3)·(Ud / U1m); độ trượt tải: s′ = (ω0 − ω) / ω1",
+          "Mômen nối tầng (CT 5.12): M = (9/π)p′·(U1m/ωe)²·(1/Lrσ)·(1 − s′/sx)·(s′/sx)"
+        ],
+        tags: ["công suất trượt", "nối tầng", "nghịch lưu", "ΔPs", "α"]
       },
       {
         id: "f5_3",
-        name: "Các phương pháp điều chỉnh tốc độ ĐC KĐB 3 pha",
-        eq: `ω<sub>1</sub> = <span class="frac"><span class="num">2πf</span><span class="den">p</span></span>`,
-        desc: "5 phương pháp chính: (1) Đổi điện áp (dùng 2 thyristor mắc song song ngược hoặc triac mỗi pha), (2) Đổi điện trở mạch rôto, (3) Đổi công suất trượt (nối tầng van), (4) Đổi số đôi cực p (phổ biến 2 cấp tốc độ), (5) Đổi tần số f (biến tần, lệch pha 120°).",
+        name: "5 phương pháp điều chỉnh tốc độ ĐC KĐB 3 pha",
+        eq: `ω<sub>1</sub> = <span class="frac"><span class="num">2πf</span><span class="den">p</span></span> &nbsp;|&nbsp; ω = ω<sub>0</sub>(1 − s) = <span class="frac"><span class="num">2πf</span><span class="den">p</span></span>(1 − s)`,
+        desc: "5 phương pháp: (1) Đổi điện áp, (2) Đổi điện trở mạch rôto, (3) Đổi công suất trượt (nối tầng van), (4) Đổi số đôi cực p (phổ biến 2 cấp tốc độ), (5) Đổi tần số f (biến tần, lệch pha 120°).",
         vars: ["KHÔNG có phương pháp điều chỉnh từ thông riêng cho ĐC KĐB 3 pha"],
         tags: ["KĐB", "biến tần", "triac", "số đôi cực"]
+      },
+      {
+        id: "f5_8",
+        name: "Đổi nối số đôi cực Δ → YY và Y → YY (CT 5.13–5.20)",
+        eq: `Δ → YY: M<sub>th,YY</sub> = <span class="frac"><span class="num">2</span><span class="den">3</span></span> M<sub>th,Δ</sub> &nbsp;|&nbsp; Y → YY: M<sub>th,YY</sub> = 2 · M<sub>th,Y</sub>`,
+        desc: "Chuyển từ nối tiếp thuận cực (p = 2, ω0) sang song song ngược cực (p = 1, 2ω0). Cả hai cách đều giữ nguyên độ trượt tới hạn sth và tăng gấp đôi tốc độ không tải lý tưởng.",
+        vars: [
+          "Động cơ 1 tổ dây quấn 2 cấp thường gặp: 1500/3000; 750/1500; 500/1000 v/p",
+          "Nối Δ (2 đoạn nối tiếp): R1Δ = 2r1; X1Δ = 2x1; UfΔ = √3·U1",
+          "Nối YY (2 đoạn song song): R1YY = r1/2; X1YY = x1/2; UfYY = U1"
+        ],
+        tags: ["đổi nối", "số đôi cực", "Δ-YY", "Y-YY", "đa tốc"]
+      },
+      {
+        id: "f5_9",
+        name: "Vectơ không gian & chuyển đổi hệ tọa độ (CT 5.32–5.45)",
+        eq: `i<sub>s</sub> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>(i<sub>a</sub> + a·i<sub>b</sub> + a<sup>2</sup>·i<sub>c</sub>) &nbsp;|&nbsp; a = e<sup>j2π/3</sup> &nbsp;|&nbsp; M = <span class="frac"><span class="num">2</span><span class="den">3</span></span> L<sub>m</sub> · Im{i<sub>sw</sub> · i*<sub>rw</sub>}`,
+        desc: "Dùng để tuyến tính hóa mô hình ĐC KĐB khi điều chỉnh tần số. Ba hệ tọa độ quay (ωk = const) đặc biệt: (α, β, 0) đứng yên (ωk = 0); (d, q, 0) gắn rôto (ωk = ω); (x, y, 0) gắn từ trường quay (ωk = ω0).",
+        vars: [
+          "Thành phần 2 trục (CT 5.33): isα = (2ia − ib − ic)/3 (= ia nếu đối xứng); isβ = (√3/3)(ib − ic)",
+          "Thành phần thứ tự không: is0 = (ia + ib + ic)/3",
+          "Hệ số tản từ (CT 5.53): σ = 1 − Lm² / (Ls·Lr)"
+        ],
+        tags: ["vectơ không gian", "Park", "Clarke", "dq", "hệ tọa độ"]
+      },
+      {
+        id: "f5_10",
+        name: "Luật điều chỉnh tần số – điện áp U/f (CT 5.54–5.58)",
+        eq: `<span class="frac"><span class="num">U<sub>s</sub></span><span class="den">U<sub>sđm</sub></span></span> = (<span class="frac"><span class="num">ω<sub>0</sub></span><span class="den">ω<sub>0đm</sub></span></span>)<sup>1 + x/2</sup> = (<span class="frac"><span class="num">f<sub>s</sub></span><span class="den">f<sub>sđm</sub></span></span>)<sup>1 + x/2</sup>`,
+        desc: "Dạng tương đối: us* = fs*^(1 + x/2). Đảm bảo khả năng quá tải mômen λM = Mth / M = const trong suốt dải điều chỉnh tốc độ (khi bỏ qua Rs).",
+        vars: [
+          "Mômen tới hạn (CT 5.54): Mth = K · (Us / ω0)² với K = Lm² / (2Ls²·Lrσ)",
+          "x = 0 (tải hằng số): Us / fs = const (U ~ f)",
+          "x = 2 (quạt gió, bơm li tâm): Us ~ fs²"
+        ],
+        tags: ["U/f", "tần số", "5.58", "quá tải mômen", "quạt gió"]
+      },
+      {
+        id: "f5_11",
+        name: "Biến tần nguồn áp 3 pha — sóng cơ bản & sóng hài (CT 5.60–5.63)",
+        eq: `U<sup>1</sup><sub>abm</sub> = <span class="frac"><span class="num">2√3</span><span class="den">π</span></span> u<sub>d</sub> ≈ 1,103·u<sub>d</sub> &nbsp;|&nbsp; U<sup>1</sup><sub>ab</sub> = <span class="frac"><span class="num">√6</span><span class="den">π</span></span> u<sub>d</sub> ≈ 0,78·u<sub>d</sub> &nbsp;|&nbsp; U<sub>ab</sub> = <span class="frac"><span class="num">√6</span><span class="den">3</span></span> u<sub>d</sub> ≈ 0,816·u<sub>d</sub>`,
+        desc: "Gồm 4 khối: nguồn 1 chiều NMC, mạch lọc F, nghịch lưu nguồn áp NL (6 van S1–S6 + 6 diode D1–D6) và ĐC KĐB. Góc dẫn mỗi van là 180°, các pha lệch nhau 120°, điện áp dây dạng xung 120°.",
+        vars: [
+          "Biên độ sóng hài bậc k (CT 5.63): U^k_abm = (2√3 / kπ) · ud",
+          "Điều chỉnh áp nghịch lưu: đổi biên độ ud, đổi độ rộng xung, PWM 1 cực tính hoặc 2 cực tính (vừa chỉnh áp vừa \"sin\" hóa dòng/áp)"
+        ],
+        tags: ["biến tần", "nghịch lưu", "PWM", "sóng hài", "5.60", "5.61", "5.62"]
       }
-    ]
+    ],
+    table: {
+      title: "So sánh đổi nối số đôi cực ĐC KĐB 3 pha (p = 2 → p = 1)",
+      headers: ["Cách đổi nối", "Tốc độ không tải ω0", "Độ trượt tới hạn sth", "Mômen tới hạn Mth", "Ứng dụng điển hình"],
+      rows: [
+        ["Δ → YY", "Tăng 2 lần (ω0 → 2ω0)", "Không đổi (sth,YY = sth,Δ)", "Giảm còn 2/3 (Mth,YY = 2/3·Mth,Δ)", "Công suất gần không đổi"],
+        ["Y → YY", "Tăng 2 lần (ω0 → 2ω0)", "Không đổi (sth,YY = sth,Y)", "Tăng 2 lần (Mth,YY = 2·Mth,Y)", "Tải mômen gần không đổi"]
+      ]
+    }
   },
   {
     lesson: 6,
