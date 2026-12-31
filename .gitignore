@@ -1,0 +1,5 @@
+# Local helper scripts and backup files (not needed on Cloudflare Pages)
+download_images.py
+*.bak
+.DS_Store
+Thumbs.db

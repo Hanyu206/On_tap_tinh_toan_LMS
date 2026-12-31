@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập — Truyền Động Điện</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Lucian UX/UI Prompt #417 style) -->
+    <div class="sidebar-slot ux u417" id="sidebar-slot">
+      <aside class="u417-sb sidebar" id="sidebar" aria-label="Điều hướng chính">
+        <div class="u417-hd">
+          <span class="u417-mk" aria-hidden="true">
+            <svg viewBox="0 0 18 18"><path d="M3 4.2A2 2 0 0 1 5 2.8h3.4a1.6 1.6 0 0 1 1.6 1.6v10.2a1.4 1.4 0 0 0-1.4-1.2H4.2A1.2 1.2 0 0 1 3 12.2z"/><path d="M15 4.2A2 2 0 0 0 13 2.8H9.6A1.6 1.6 0 0 0 8 4.4v10.2a1.4 1.4 0 0 1 1.4-1.2h4.4a1.2 1.2 0 0 0 1.2-1.2z"/></svg>
+          </span>
+          <b class="u417-lb">Ôn tập</b>
+        </div>
+
+        <div class="u417-subj u031-f" id="subject-switcher">
+          <div class="u417-subj-lbl u417-lb">Môn học</div>
+          <button type="button" class="u417-subj-btn u031-btn" id="btn-subject-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="subject-menu" title="Môn học: Truyền Động Điện">
+            <span class="u417-subj-ico u031-flag" id="active-subject-icon" aria-hidden="true">
+              <svg viewBox="0 0 17 17"><path d="M9.6 2.2 4.3 9.2h4.1L7.4 14.8l5.3-7H8.6z"/></svg>
+            </span>
+            <span class="u417-subj-meta u031-v u417-lb">
+              <b class="u417-subj-name" id="active-subject-name">Truyền Động Điện</b>
+              <small id="active-subject-meta">9 bài giảng</small>
+            </span>
+            <svg class="u417-subj-chev u031-car u417-lb" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg>
+          </button>
+          <div class="u031-list" id="subject-menu" role="listbox" tabindex="-1" aria-label="Chọn môn học"></div>
+        </div>
+
+        <ul class="u417-nav" role="list">
+          <li class="u417-pl" id="u417-pl" aria-hidden="true"></li>
+          <li>
+            <a class="u417-it nav-btn" href="#home" data-view="home" aria-current="page" title="Tổng quan">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8.2 9 3.2l6 5V15h-3.8v-3.8H6.8V15H3z"/></svg>
+              <span class="u417-lb">Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="u417-it nav-btn" href="#formulas" data-view="formulas" title="Kho công thức">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.2 3.2h9.6M4.8 3.2l4.8 5.8-4.8 5.8h9"/><path d="M13.8 14.8v-2"/></svg>
+              <span class="u417-lb">Công thức</span>
+              <span class="u417-bd" id="badge-formulas" aria-hidden="true">0</span>
+            </a>
+          </li>
+          <li>
+            <a class="u417-it nav-btn" href="#theory" data-view="theory" title="Bài tập lý thuyết">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.8" y="3.3" width="12.4" height="11.4" rx="2.2"/><path d="M7 3.3v11.4M11 3.3v7"/></svg>
+              <span class="u417-lb">Lý thuyết</span>
+              <span class="u417-bd" id="badge-theory" aria-hidden="true">0</span>
+            </a>
+          </li>
+          <li>
+            <a class="u417-it nav-btn" href="#calc" data-view="calc" title="Bài tập tính toán">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.2" y="2.4" width="11.6" height="13.2" rx="2"/><path d="M5.8 5.3h6.4M6 9h.01M9 9h.01M12 9h.01M6 12.2h.01M9 12.2h.01M12 12.2h.01"/></svg>
+              <span class="u417-lb">Tính toán</span>
+              <span class="u417-bd" id="badge-calc" aria-hidden="true">0</span>
+            </a>
+          </li>
+          <li>
+            <a class="u417-it nav-btn" href="#extra" data-view="extra" title="Câu hỏi thêm (Dự đoán &amp; Mở rộng)">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 10.6 6.8 15.2 8.4 10.6 10 9 14.6 7.4 10 2.8 8.4 7.4 6.8z"/><path d="M14.2 2.4v2M13.2 3.4h2"/></svg>
+              <span class="u417-lb">Câu hỏi thêm</span>
+              <span class="u417-bd is-extra" id="badge-extra" aria-hidden="true">0</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="u417-ft">
+          <button class="u417-act" id="btn-admin-open" type="button" title="Quản trị (Admin)">
+            <span class="u417-ico" id="admin-nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 18 18"><rect x="3.5" y="8" width="11" height="7" rx="2"/><path d="M6 8V5.8a3 3 0 0 1 6 0V8"/></svg>
+            </span>
+            <span class="u417-lb" id="admin-nav-lbl">Quản trị</span>
+          </button>
+          <button class="u417-act is-danger" id="btn-reset-progress" type="button" title="Đặt lại tiến độ">
+            <span class="u417-ico" aria-hidden="true">
+              <svg viewBox="0 0 18 18"><path d="M3.6 8.8A5.4 5.4 0 1 0 5.4 4.8L3.4 6.6"/><path d="M3.4 3.4v3.2h3.2"/></svg>
+            </span>
+            <span class="u417-lb">Đặt lại tiến độ</span>
+          </button>
+        </div>
+
+        <button class="u417-tg" id="btn-sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Thu gọn thanh bên">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>
+        </button>
+      </aside>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Mobile Header -->
+      <header class="mobile-bar">
+        <div class="mobile-left">
+          <button class="back-btn is-mobile hidden" id="btn-back-home-mobile" type="button" data-goto="home" aria-label="Quay lại Tổng quan">←</button>
+          <div class="mobile-brand">Ôn tập</div>
+        </div>
+        <div class="mobile-actions">
+          <button type="button" class="u219-tg js-theme-switch" aria-pressed="false" aria-label="Chuyển sang giao diện tối" title="Chuyển chế độ Sáng / Tối">
+            <svg class="u219-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></g></svg>
+            <svg class="u219-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.6 5.6 0 0 1 6.2 2.5a5.6 5.6 0 1 0 7.3 7.3z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-menu-mobile" aria-label="Mở menu">☰</button>
+        </div>
+      </header>
+
+      <!-- Desktop Topbar with Back button + Lucian #219 Day-Night Toggle -->
+      <div class="desktop-topbar">
+        <button class="back-btn hidden" id="btn-back-home" type="button" data-goto="home" title="Quay lại Tổng quan (phím Esc)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 3.2 5.4 8l4.8 4.8"/></svg>
+          <span>Quay lại Tổng quan</span>
+        </button>
+        <button type="button" class="u219-tg js-theme-switch" aria-pressed="false" aria-label="Chuyển sang giao diện tối" title="Chuyển chế độ Sáng / Tối">
+          <svg class="u219-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></g></svg>
+          <svg class="u219-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.6 5.6 0 0 1 6.2 2.5a5.6 5.6 0 1 0 7.3 7.3z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <!-- VIEW: HOME / DASHBOARD -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div>
+            <span class="hero-kicker" id="home-hero-kicker">Han K23A TĐH • Năm 3 • Kì 2</span>
+            <h1 id="home-hero-title">Ôn tập môn Truyền Động Điện</h1>
+            <p class="hero-desc" id="home-hero-desc">
+              Tổng hợp đầy đủ <strong>9 bài giảng</strong> gồm kho công thức có giải thích lỗi in PDF,
+              ngân hàng câu hỏi lý thuyết đa dạng (chọn 1, chọn nhiều, nối/sắp xếp, điền từ) và bộ bài tập tính toán tự chấm từng bước.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" data-goto="theory">Bắt đầu làm lý thuyết</button>
+              <button class="btn btn-secondary" data-goto="calc">Luyện bài tập tính toán</button>
+              <button class="btn btn-extra" data-goto="extra">✦ Câu hỏi thêm</button>
+              <button class="btn btn-ghost" data-goto="formulas">Xem kho công thức</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-val" id="stat-theory-done">0</div>
+              <div class="stat-lbl">Câu lý thuyết đã đúng</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stat-extra-done">0</div>
+              <div class="stat-lbl">Câu hỏi thêm đã đúng</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stat-calc-done">0</div>
+              <div class="stat-lbl">Bài tính toán hoàn thành</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stat-formulas-saved">0</div>
+              <div class="stat-lbl">Công thức đánh dấu nhớ</div>
+            </div>
+            <div class="stat-card" style="grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div class="stat-lbl" style="margin:0;">Tổng số câu cần ôn lại (Lý thuyết + Câu thêm)</div>
+              </div>
+              <div class="stat-val" id="stat-wrong-pool" style="font-size:24px;">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-banner" id="home-bai5-alert">
+          <strong>Lưu ý tài liệu nguồn:</strong> Hai file <code>bài 5.pdf</code> và <code>Bài 6.pdf</code> trong thư mục hiện đang trùng nội dung (cùng đề mục <em>Bài 6: Chọn công suất động cơ điện</em>). Phần công thức &amp; lý thuyết <strong>Bài 5</strong> tạm tổng hợp từ bộ câu hỏi <code>json/bai5.json</code> — bạn có thể cập nhật thêm PDF Bài 5 sau.
+        </div>
+
+        <div class="section-head">
+          <h2 id="home-section-title">Lộ trình 9 bài giảng</h2>
+          <span class="muted" id="home-section-sub">Chọn nhanh một bài để xem công thức hoặc làm đề</span>
+        </div>
+        <div class="lesson-grid" id="home-lesson-grid"></div>
+      </section>
+
+      <!-- VIEW: FORMULAS -->
+      <section class="view" id="view-formulas">
+        <div class="page-head">
+          <div>
+            <h1>Kho Công thức &amp; Bảng tra nhanh</h1>
+            <p class="muted">Tra cứu công thức 9 bài, ý nghĩa ký hiệu, điều kiện áp dụng và các lưu ý hiệu chỉnh lỗi in ấn trong PDF.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="search" id="formula-search" placeholder="Tìm công thức, ký hiệu (vd: Kloss, ω0, α, Mđt, MM440)..." />
+          </div>
+          <select id="formula-lesson-filter" aria-label="Lọc theo bài">
+            <option value="all">Tất cả 9 bài</option>
+          </select>
+          <label class="chip-toggle">
+            <input type="checkbox" id="formula-only-starred" />
+            <span>Chỉ xem đã đánh dấu</span>
+          </label>
+        </div>
+
+        <div id="formulas-container" class="formulas-container"></div>
+      </section>
+
+      <!-- VIEW: THEORY -->
+      <section class="view" id="view-theory">
+        <div class="page-head">
+          <div>
+            <h1>Bài tập Lý thuyết</h1>
+            <p class="muted">Hỗ trợ đủ 4 dạng: chọn 1 đáp án, chọn nhiều đáp án, ghép/sắp xếp và điền từ.</p>
+          </div>
+        </div>
+
+        <!-- Theory Setup Panel -->
+        <div class="panel" id="theory-setup">
+          <div class="setup-grid">
+            <div class="field">
+              <label for="theory-lesson">Chọn bài học</label>
+              <select id="theory-lesson">
+                <option value="all">Tất cả các bài (Trộn đề)</option>
+                <option value="wrong">Chỉ các câu làm sai / cần ôn lại</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="theory-count">Số lượng câu hỏi</label>
+              <select id="theory-count">
+                <option value="10">10 câu</option>
+                <option value="20" selected>20 câu</option>
+                <option value="30">30 câu</option>
+                <option value="all">Toàn bộ câu có sẵn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="theory-mode">Chế độ luyện</label>
+              <select id="theory-mode">
+                <option value="practice">Luyện tập (chấm ngay từng câu)</option>
+                <option value="exam">Thi thử (chấm điểm khi nộp bài)</option>
+              </select>
+            </div>
+            <div class="field field-checks">
+              <label class="chip-toggle">
+                <input type="checkbox" id="theory-shuffle" checked />
+                <span>Xáo trộn thứ tự câu</span>
+              </label>
+            </div>
+          </div>
+          <div class="setup-actions">
+            <button class="btn btn-primary" id="btn-start-theory">Bắt đầu giao đề lý thuyết</button>
+            <span class="muted" id="theory-available-info"></span>
+          </div>
+        </div>
+
+        <!-- Active Theory Quiz -->
+        <div id="theory-runner" class="hidden">
+          <div class="runner-bar">
+            <div class="runner-meta">
+              <span class="pill" id="t-progress">Câu 1/20</span>
+              <span class="pill pill-soft" id="t-lesson-badge">Bài 1</span>
+              <span class="pill pill-soft" id="t-type-badge">Chọn 1</span>
+              <span class="pill pill-timer hidden" id="t-timer">00:00</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-theory-exit">← Chọn đề khác</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="t-progress-bar"></div></div>
+
+          <div class="card quiz-card" id="t-card"></div>
+
+          <div class="runner-footer">
+            <button class="btn btn-secondary" id="btn-t-prev">← Câu trước</button>
+            <div class="runner-center-actions">
+              <button class="btn btn-primary" id="btn-t-check">Kiểm tra</button>
+              <button class="btn btn-primary hidden" id="btn-t-finish">Nộp bài &amp; Chấm điểm</button>
+            </div>
+            <button class="btn btn-secondary" id="btn-t-next">Câu tiếp →</button>
+          </div>
+
+          <div class="card q-nav-wrap">
+            <div class="q-nav-title">Danh sách câu hỏi</div>
+            <div class="q-nav-grid" id="t-q-nav"></div>
+          </div>
+        </div>
+
+        <!-- Theory Summary Result -->
+        <div id="theory-result" class="hidden"></div>
+      </section>
+
+      <!-- VIEW: CALCULATIONS -->
+      <section class="view" id="view-calc">
+        <div class="page-head">
+          <div>
+            <h1>Bài tập Tính toán</h1>
+            <p class="muted">Gồm toàn bộ bài tập gốc trong PDF (có lời giải từng bước) và chế độ <strong>Sinh đề ngẫu nhiên</strong> để luyện tập vô hạn.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tab-group" id="calc-mode-tabs">
+            <button class="tab-btn active" data-calc-tab="pdf">Bài tập gốc PDF</button>
+            <button class="tab-btn" data-calc-tab="gen">Sinh đề ngẫu nhiên</button>
+          </div>
+          <select id="calc-lesson-filter" aria-label="Lọc bài tính toán">
+            <option value="all">Tất cả các bài</option>
+          </select>
+        </div>
+
+        <div id="calc-list" class="calc-layout"></div>
+      </section>
+      <!-- VIEW: EXTRA / PREDICTED QUESTIONS -->
+      <section class="view" id="view-extra">
+        <div class="page-head">
+          <div>
+            <span class="pill-extra-kicker">✦ Mục tách biệt • Dự đoán &amp; Mở rộng</span>
+            <h1>Câu hỏi thêm (Nâng cao / Dự đoán đề)</h1>
+            <p class="muted">
+              Tách biệt hoàn toàn với <strong>Bài tập lý thuyết</strong> chuẩn. Tập hợp các dạng câu hỏi dễ ra ngoài đề ôn:
+              câu hỏi bẫy Đúng/Sai, chọn nhiều đáp án, ghép nối/sắp xếp và điền từ/công thức — bám sát kiến thức cả <strong>9 bài giảng</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel" id="extra-setup">
+          <div class="setup-grid">
+            <div class="field">
+              <label for="extra-lesson">Chọn bài học</label>
+              <select id="extra-lesson">
+                <option value="all">Tất cả 9 bài (Trộn đề dự đoán)</option>
+                <option value="wrong">Chỉ các câu hỏi thêm làm sai</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="extra-type">Lọc dạng câu hỏi</label>
+              <select id="extra-type">
+                <option value="all">Tất cả 4 dạng</option>
+                <option value="single">Chọn 1 / Đúng – Sai</option>
+                <option value="multi">Chọn nhiều đáp án</option>
+                <option value="drag">Ghép nối / Sắp xếp</option>
+                <option value="fill">Điền từ / Công thức</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="extra-count">Số lượng câu hỏi</label>
+              <select id="extra-count">
+                <option value="10">10 câu</option>
+                <option value="20" selected>20 câu</option>
+                <option value="30">30 câu</option>
+                <option value="all">Toàn bộ câu khớp lọc</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="extra-mode">Chế độ làm bài</label>
+              <select id="extra-mode">
+                <option value="practice">Luyện tập (chấm ngay từng câu)</option>
+                <option value="exam">Thi thử (chấm điểm khi nộp bài)</option>
+              </select>
+            </div>
+            <div class="field field-checks">
+              <label class="chip-toggle">
+                <input type="checkbox" id="extra-shuffle" checked />
+                <span>Xáo trộn thứ tự câu</span>
+              </label>
+            </div>
+          </div>
+          <div class="setup-actions">
+            <button class="btn btn-extra" id="btn-start-extra">Bắt đầu luyện câu hỏi thêm</button>
+            <span class="muted" id="extra-available-info"></span>
+          </div>
+        </div>
+
+        <div id="extra-runner" class="hidden">
+          <div class="runner-bar">
+            <div class="runner-meta">
+              <span class="pill pill-extra" id="e-progress">Câu 1/20</span>
+              <span class="pill pill-soft" id="e-lesson-badge">Bài 1</span>
+              <span class="pill pill-soft" id="e-type-badge">Chọn 1</span>
+              <span class="pill pill-timer hidden" id="e-timer">00:00</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-extra-exit">← Chọn bộ khác</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill is-extra" id="e-progress-bar"></div></div>
+
+          <div class="card quiz-card" id="e-card"></div>
+
+          <div class="runner-footer">
+            <button class="btn btn-secondary" id="btn-e-prev">← Câu trước</button>
+            <div class="runner-center-actions">
+              <button class="btn btn-extra" id="btn-e-check">Kiểm tra</button>
+              <button class="btn btn-extra hidden" id="btn-e-finish">Nộp bài &amp; Chấm điểm</button>
+            </div>
+            <button class="btn btn-secondary" id="btn-e-next">Câu tiếp →</button>
+          </div>
+
+          <div class="card q-nav-wrap">
+            <div class="q-nav-title">Danh sách câu hỏi thêm</div>
+            <div class="q-nav-grid" id="e-q-nav"></div>
+          </div>
+        </div>
+
+        <div id="extra-result" class="hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Thêm / Chỉnh sửa môn học mới (Phần 1 & 2, lưu localStorage) -->
+  <div class="subj-modal-backdrop" id="subject-modal-backdrop" role="presentation" aria-hidden="true">
+    <div class="subj-modal" id="subject-modal" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+      <div class="subj-modal-head">
+        <div>
+          <h2 id="subject-modal-title">Thêm môn học mới</h2>
+          <div class="muted" style="font-size:12.5px;">Lưu tạm trên máy bạn — chỉ cần tên môn và danh sách bài, phần còn lại bổ sung sau cũng được.</div>
+        </div>
+        <button type="button" class="subj-modal-close" id="btn-subj-modal-close" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="subj-modal-body">
+        <!-- Phần 1: Thông tin cơ bản -->
+        <div class="sm-section">
+          <div class="sm-section-title">1. Thông tin cơ bản <span class="sm-req">Bắt buộc</span></div>
+          <div class="sm-grid-2">
+            <div class="field">
+              <label for="sm-name">Tên môn học *</label>
+              <input type="text" id="sm-name" placeholder="Ví dụ: Điện tử công suất" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="sm-short">Mã viết tắt</label>
+              <input type="text" id="sm-short" placeholder="Tự tạo nếu để trống" maxlength="12" />
+            </div>
+          </div>
+
+          <div class="sm-grid-2" style="margin-top:10px;">
+            <div class="field">
+              <label for="sm-subtitle">Dòng phụ đề</label>
+              <input type="text" id="sm-subtitle" placeholder="Ví dụ: K23A TĐH • Năm 3 • Kì 2" maxlength="100" />
+            </div>
+            <div class="field">
+              <label>Biểu tượng</label>
+              <div class="sm-icon-picker" id="sm-icon-picker" role="radiogroup" aria-label="Chọn biểu tượng môn học"></div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:10px;">
+            <label for="sm-lessons">Danh sách bài / chương * <span class="muted" style="font-weight:400;">(mỗi dòng 1 bài, tự đánh số)</span></label>
+            <textarea id="sm-lessons" rows="4" placeholder="Khái niệm chung về chỉnh lưu&#10;Chỉnh lưu tia 1 pha&#10;Chỉnh lưu cầu 3 pha&#10;Bộ biến đổi xung áp một chiều"></textarea>
+          </div>
+        </div>
+
+        <!-- Phần 2: Nội dung học tùy chọn -->
+        <div class="sm-section">
+          <div class="sm-section-title">2. Nội dung học <span class="sm-opt">Để trống cũng được</span></div>
+          <div class="sm-tabs" id="sm-tabs" role="tablist">
+            <button type="button" class="sm-tab active" data-sm-tab="theory" role="tab">Lý thuyết <span class="sm-tab-cnt" id="sm-cnt-theory">0</span></button>
+            <button type="button" class="sm-tab" data-sm-tab="extra" role="tab">Câu hỏi thêm <span class="sm-tab-cnt" id="sm-cnt-extra">0</span></button>
+            <button type="button" class="sm-tab" data-sm-tab="formulas" role="tab">Công thức <span class="sm-tab-cnt" id="sm-cnt-formulas">0</span></button>
+            <button type="button" class="sm-tab" data-sm-tab="calc" role="tab">Tự luận tính toán <span class="sm-tab-cnt" id="sm-cnt-calc">0</span></button>
+          </div>
+
+          <!-- Tab: Lý thuyết -->
+          <div class="sm-pane active" data-sm-pane="theory">
+            <div class="sm-tip">Mọi file câu hỏi chọn A/B/C/D (kể cả câu tính số), Đúng/Sai, ghép nối hay điền từ đều nạp ở đây.</div>
+            <div class="sm-grid-2">
+              <div class="field">
+                <label for="sm-theory-lesson">Gán vào bài</label>
+                <select id="sm-theory-lesson" class="js-sm-lesson-sel"></select>
+              </div>
+              <div class="field">
+                <label for="sm-theory-file">Chọn file câu hỏi (.json)</label>
+                <input type="file" id="sm-theory-file" accept=".json,application/json" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="sm-theory-json">Hoặc dán nội dung file câu hỏi</label>
+              <textarea id="sm-theory-json" rows="4" placeholder='Dán danh sách câu hỏi JSON vào đây...'></textarea>
+            </div>
+            <div class="sm-pane-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sm-import-theory">Thêm vào môn</button>
+              <details class="sm-sample">
+                <summary>Xem mẫu định dạng câu hỏi</summary>
+                <pre>[
+  {"type":"single","text":"Chọn 1 / Đúng–Sai","answers":[{"text":"Đúng","correct":true},{"text":"Sai","correct":false}]},
+  {"type":"multi","text":"Chọn nhiều đáp án","answers":[{"text":"A","correct":true},{"text":"B","correct":true},{"text":"C","correct":false}]},
+  {"type":"fill","text":"Điền đáp án","fillAnswers":["U/R","u/r"]},
+  {"type":"drag","text":"Ghép đúng","groups":[{"zone":"Vế 1","items":["Đáp án 1"]},{"zone":"Vế 2","items":["Đáp án 2"]}],"decoys":["Nhiễu"]}
+]</pre>
+              </details>
+            </div>
+            <div class="sm-pack-list" id="sm-list-theory"></div>
+          </div>
+
+          <!-- Tab: Câu hỏi thêm -->
+          <div class="sm-pane" data-sm-pane="extra">
+            <div class="sm-tip">Dành riêng cho câu hỏi dự đoán hoặc mở rộng (tách biệt với Lý thuyết).</div>
+            <div class="sm-grid-2">
+              <div class="field">
+                <label for="sm-extra-lesson">Gán vào bài</label>
+                <select id="sm-extra-lesson" class="js-sm-lesson-sel"></select>
+              </div>
+              <div class="field">
+                <label for="sm-extra-file">Chọn file câu hỏi (.json)</label>
+                <input type="file" id="sm-extra-file" accept=".json,application/json" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="sm-extra-json">Hoặc dán nội dung file câu hỏi</label>
+              <textarea id="sm-extra-json" rows="4" placeholder='Dán danh sách câu hỏi JSON vào đây...'></textarea>
+            </div>
+            <div class="sm-pane-actions">
+              <button type="button" class="btn btn-extra btn-sm" id="btn-sm-import-extra">Thêm câu hỏi thêm</button>
+            </div>
+            <div class="sm-pack-list" id="sm-list-extra"></div>
+          </div>
+
+          <!-- Tab: Công thức -->
+          <div class="sm-pane" data-sm-pane="formulas">
+            <div class="sm-grid-2">
+              <div class="field">
+                <label for="sm-f-lesson">Thuộc bài</label>
+                <select id="sm-f-lesson" class="js-sm-lesson-sel"></select>
+              </div>
+              <div class="field">
+                <label for="sm-f-name">Tên công thức *</label>
+                <input type="text" id="sm-f-name" placeholder="Ví dụ: Điện áp chỉnh lưu cầu 3 pha" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="sm-f-eq">Biểu thức *</label>
+              <input type="text" id="sm-f-eq" placeholder="Ví dụ: Ud = 2,34 · U2 · cos(α)" />
+            </div>
+            <div class="sm-grid-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="sm-f-desc">Giải thích</label>
+                <input type="text" id="sm-f-desc" placeholder="Ý nghĩa hoặc điều kiện áp dụng..." />
+              </div>
+              <div class="field">
+                <label for="sm-f-note">Lưu ý (nếu có)</label>
+                <input type="text" id="sm-f-note" placeholder="Ví dụ: Chế độ dòng liên tục" />
+              </div>
+            </div>
+            <div class="sm-pane-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sm-add-formula">+ Thêm công thức</button>
+            </div>
+            <div class="sm-pack-list" id="sm-list-formulas"></div>
+          </div>
+
+          <!-- Tab: Tự luận tính toán -->
+          <div class="sm-pane" data-sm-pane="calc">
+            <div class="sm-tip">Chỉ dùng khi có đề tự luận nhập số. Câu tính toán chọn A/B/C/D thì nạp bên tab <strong>Lý thuyết</strong>.</div>
+            <div class="sm-grid-2">
+              <div class="field">
+                <label for="sm-calc-lesson">Gán vào bài</label>
+                <select id="sm-calc-lesson" class="js-sm-lesson-sel"></select>
+              </div>
+              <div class="field">
+                <label for="sm-calc-file">Chọn file (.json)</label>
+                <input type="file" id="sm-calc-file" accept=".json,application/json" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="sm-calc-json">Hoặc dán nội dung</label>
+              <textarea id="sm-calc-json" rows="4" placeholder='Dán danh sách bài tự luận nhập số vào đây...'></textarea>
+            </div>
+            <div class="sm-pane-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sm-import-calc">Thêm bài tự luận</button>
+              <details class="sm-sample">
+                <summary>Xem mẫu cấu trúc</summary>
+                <pre>[
+  {
+    "title": "Tính dòng tải",
+    "source": "Tự soạn",
+    "difficulty": "Cơ bản",
+    "prompt": "Cho U = 220V, R = 10Ω. Tính dòng điện.",
+    "hint": "I = U / R",
+    "parts": [{"label": "Dòng điện I", "unit": "A", "answer": 22, "tol": 0.2}],
+    "steps": ["I = 220 / 10 = 22 A"]
+  }
+]</pre>
+              </details>
+            </div>
+            <div class="sm-pack-list" id="sm-list-calc"></div>
+          </div>
+        </div>
+
+        <div class="sm-feedback hidden" id="sm-feedback" role="status"></div>
+      </div>
+
+      <div class="subj-modal-foot">
+        <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="btn-sm-delete">Xóa môn này</button>
+        <div class="subj-modal-foot-right">
+          <button type="button" class="btn btn-ghost" id="btn-sm-cancel">Hủy</button>
+          <button type="button" class="btn btn-primary" id="btn-sm-save">Lưu môn học</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Quản trị (Admin) -->
+  <div class="subj-modal-backdrop" id="admin-modal-backdrop" role="presentation" aria-hidden="true">
+    <div class="subj-modal is-compact" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="subj-modal-head">
+        <div>
+          <h2 id="admin-modal-title">Quản trị viên (Admin)</h2>
+          <div class="muted" style="font-size:12.5px;" id="admin-modal-sub">Nhập mật khẩu để thêm, sửa hoặc xóa môn học.</div>
+        </div>
+        <button type="button" class="subj-modal-close" id="btn-admin-modal-close" aria-label="Đóng">×</button>
+      </div>
+
+      <!-- Màn đăng nhập -->
+      <div id="admin-login-pane">
+        <div class="subj-modal-body">
+          <div class="field">
+            <label for="admin-pw-input">Mật khẩu Admin</label>
+            <div class="admin-pw-wrap">
+              <input type="password" id="admin-pw-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" />
+              <button type="button" class="admin-pw-eye" id="btn-admin-pw-eye" aria-label="Hiện/ẩn mật khẩu" title="Hiện/ẩn mật khẩu">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.8 9s2.7-4.8 7.2-4.8S16.2 9 16.2 9s-2.7 4.8-7.2 4.8S1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sm-feedback is-err hidden" id="admin-login-err" role="alert"></div>
+        </div>
+        <div class="subj-modal-foot">
+          <div class="subj-modal-foot-right">
+            <button type="button" class="btn btn-ghost" id="btn-admin-cancel">Hủy</button>
+            <button type="button" class="btn btn-primary" id="btn-admin-login">Đăng nhập</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Màn quản trị sau khi mở khóa -->
+      <div id="admin-panel-pane" class="hidden">
+        <div class="subj-modal-body">
+          <div class="admin-status-row">
+            <span class="admin-pill">Đã mở khóa quyền Admin</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-admin-add-subj">+ Thêm môn học mới</button>
+          </div>
+
+          <div class="sm-section">
+            <div class="sm-section-title">Các môn tự tạo</div>
+            <div class="sm-pack-list" id="admin-custom-list" style="margin-top:0;"></div>
+            <div class="muted" style="font-size:11.8px;margin-top:8px;">Môn <strong>Truyền Động Điện</strong> là môn mặc định nên không thể xóa ở đây.</div>
+          </div>
+
+          <div class="sm-section">
+            <div class="sm-section-title">Đồng bộ lên GitHub <span class="sm-opt" id="gh-sync-badge">Đã đồng bộ</span></div>
+            <div class="admin-gh-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-gh-push">Đẩy lên GitHub</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gh-download">Tải custom_subjects.js</button>
+            </div>
+            <div class="muted" style="font-size:11.8px;margin-top:8px;line-height:1.45;">
+              Sau khi đẩy thành công, Cloudflare Pages tự cập nhật link web sau ~15–20 giây để mọi người cùng thấy.
+            </div>
+            <div class="sm-feedback hidden" id="gh-feedback" role="status" style="margin-top:8px;"></div>
+
+            <details class="admin-pw-details" id="gh-config-details" style="margin-top:10px;">
+              <summary>Cấu hình GitHub Token (chỉ lưu trên máy này)</summary>
+              <div class="admin-pw-form">
+                <div class="field">
+                  <label for="gh-repo">Repo (owner/tên-repo)</label>
+                  <input type="text" id="gh-repo" placeholder="Hanyu206/On_tap_tinh_toan_LMS" />
+                </div>
+                <div class="sm-grid-2">
+                  <div class="field">
+                    <label for="gh-branch">Nhánh (branch)</label>
+                    <input type="text" id="gh-branch" placeholder="main" />
+                  </div>
+                  <div class="field">
+                    <label for="gh-path">Đường dẫn file</label>
+                    <input type="text" id="gh-path" placeholder="data/custom_subjects.js" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="gh-token">GitHub Fine-grained Token (quyền Contents: Read &amp; write)</label>
+                  <div class="admin-pw-wrap">
+                    <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off" />
+                    <button type="button" class="admin-pw-eye" id="btn-gh-token-eye" aria-label="Hiện/ẩn token" title="Hiện/ẩn token">
+                      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1.8 9s2.7-4.8 7.2-4.8S16.2 9 16.2 9s-2.7 4.8-7.2 4.8S1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-gh-save-cfg">Lưu cấu hình</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-gh-clear-token">Xóa token khỏi máy này</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <details class="admin-pw-details">
+            <summary>Đổi mật khẩu Admin (lưu trên máy này)</summary>
+            <div class="admin-pw-form">
+              <div class="field">
+                <label for="admin-pw-old">Mật khẩu hiện tại</label>
+                <input type="password" id="admin-pw-old" autocomplete="current-password" />
+              </div>
+              <div class="field">
+                <label for="admin-pw-new">Mật khẩu mới (ít nhất 4 ký tự)</label>
+                <input type="password" id="admin-pw-new" autocomplete="new-password" />
+              </div>
+              <div class="field">
+                <label for="admin-pw-confirm">Nhập lại mật khẩu mới</label>
+                <input type="password" id="admin-pw-confirm" autocomplete="new-password" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-admin-pw-save">Lưu mật khẩu mới</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-admin-pw-reset">Về mặc định</button>
+              </div>
+              <div class="sm-feedback hidden" id="admin-pw-feedback" role="status"></div>
+            </div>
+          </details>
+        </div>
+        <div class="subj-modal-foot">
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-admin-logout">Khóa &amp; Thoát Admin</button>
+          <div class="subj-modal-foot-right">
+            <button type="button" class="btn btn-ghost" id="btn-admin-done">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa (Lucian #436 animated trash dialog) -->
+  <div class="u436-backdrop" id="u436-backdrop" role="presentation" aria-hidden="true">
+    <div class="u436-d" id="u436-dialog" role="alertdialog" aria-modal="true" aria-labelledby="u436-title" aria-describedby="u436-desc" tabindex="-1">
+      <div class="u436-ic" id="u436-icon" aria-hidden="true"></div>
+      <h3 id="u436-title">Xóa môn học này?</h3>
+      <p id="u436-desc">Toàn bộ câu hỏi và tiến độ trong môn sẽ bị xóa. Hành động này không thể hoàn tác.</p>
+      <div class="u436-bs">
+        <button type="button" class="u436-no" id="u436-cancel">Hủy</button>
+        <button type="button" class="u436-ok" id="u436-confirm">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Scripts (100% offline, no fetch/CORS errors) -->
+  <script src="data/subjects.js"></script>
+  <script src="data/custom_subjects.js"></script>
+  <script src="data/formulas.js"></script>
+  <script src="data/theory_bank.js"></script>
+  <script src="data/extra_bank.js"></script>
+  <script src="data/problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
