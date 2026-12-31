@@ -146,6 +146,51 @@
         'Kiểm nghiệm phát nóng (Câu 11): Mđt = 64,81 N·m ≤ Mđm = 143,24 N·m ⇒ ĐẠT (lưu ý công suất động cơ chọn dư khá lớn; đồng thời nyc = 1200 v/p > nđm = 1000 v/p nên thực tế cần kiểm tra lại khả năng tăng tốc/tỉ số truyền).',
         'Kiểm nghiệm quá tải (Câu 12): Mmax = λm·Mđm = 1,5 × 143,24 = 214,86 N·m ≥ Mcmax = 120 N·m ⇒ ĐẠT.'
       ]
+    },
+    {
+      id: 'pdf_b5_chopper_blt',
+      lesson: 5,
+      source: 'Bài 5.pdf – Mục 5.1.2 (tr. 4–5)',
+      difficulty: 'Trung bình',
+      title: 'Dòng biên liên tục IBLT & đặc tính cơ hệ xung áp – ĐC1C',
+      prompt: 'Hệ truyền động xung áp – động cơ một chiều có nguồn U = 220 V, Rư = 0,5 Ω (bỏ qua Rb), Lư = 10 mH, tần số đóng cắt f = 250 Hz, KΦđm = 1,6 V·s/rad. Xét tại độ rộng xung γ = 0,5 (vị trí dòng biên liên tục cực đại) và tải mômen M = 40 N·m. Hãy tính: (a) hằng số thời gian điện từ Tư, (b) dòng biên liên tục IBLT, (c) tốc độ góc biên ωBLT, (d) tốc độ góc ω ở tải M = 40 N·m (dòng liên tục).',
+      hint: 'Tư = Lư / Rư; Tck = 1 / f; Inm = U / Rư; IBLT = [Inm·γ(1 − γ) / (2Tư)]·Tck; ωBLT = γU / KΦđm − (Rư / KΦđm)·IBLT; ω = γU / KΦđm − [Rư / (KΦđm)²]·M.',
+      parts: [
+        { label: 'a) Hằng số thời gian điện từ Tư', unit: 's', answer: 0.02, tol: 0.001 },
+        { label: 'b) Dòng biên liên tục IBLT (tại γ = 0,5)', unit: 'A', answer: 11.0, tol: 0.25 },
+        { label: 'c) Tốc độ góc biên ωBLT', unit: 'rad/s', answer: 65.31, tol: 1.0 },
+        { label: 'd) Tốc độ góc ω khi M = 40 N·m', unit: 'rad/s', answer: 60.94, tol: 1.0 }
+      ],
+      steps: [
+        'Chu kỳ đóng cắt: Tck = 1 / f = 1 / 250 = 0,004 s (4 ms).',
+        'a) Hằng số thời gian điện từ: Tư = Lư / Rư = 0,01 / 0,5 = 0,02 s (Tư ≫ Tck nên xấp xỉ tuyến tính hợp lệ).',
+        'Dòng điện ngắn mạch giả tưởng: Inm = U / Rư = 220 / 0,5 = 440 A.',
+        'b) Tại γ = 0,5, dòng biên liên tục đạt cực đại: IBLTmax = [440 × 0,5 × (1 − 0,5) / (2 × 0,02)] × 0,004 = (110 / 0,04) × 0,004 = 11,00 A (ứng với MBLT = 1,6 × 11 = 17,60 N·m).',
+        'c) Tốc độ góc tại biên liên tục: ωBLT = (220 × 0,5) / 1,6 − (0,5 / 1,6) × 11 = 68,75 − 3,4375 ≈ 65,31 rad/s.',
+        'd) Do M = 40 N·m > MBLT = 17,60 N·m ⇒ hệ làm việc ở vùng dòng liên tục: ω = 68,75 − [0,5 / 1,6²] × 40 = 68,75 − 7,8125 ≈ 60,94 rad/s.'
+      ]
+    },
+    {
+      id: 'pdf_b5_vsi_law',
+      lesson: 5,
+      source: 'Bài 5.pdf – Mục 5.3.5.2 (CT 5.58, 5.60–5.62, tr. 28–29)',
+      difficulty: 'Khá',
+      title: 'Luật điều chỉnh tần số – điện áp & biến tần nguồn áp 3 pha',
+      prompt: 'Một quạt gió (đặc tính phụ tải có số mũ x = 2) dùng động cơ KĐB 3 pha có Usđm = 380 V, fsđm = 50 Hz, điều chỉnh tần số xuống fs = 30 Hz theo luật giữ hệ số quá tải mômen không đổi. Ngoài ra, xét một bộ biến tần nguồn áp 3 pha có điện áp một chiều ud = 515 V (chế độ 180°). Hãy tính: (a) điện áp stato Us cần cấp tại 30 Hz, (b) biên độ sóng cơ bản điện áp dây U¹abm, (c) giá trị hiệu dụng sóng cơ bản U¹ab, (d) giá trị hiệu dụng tổng Uab.',
+      hint: 'Us = Usđm·(fs / fsđm)^(1 + x/2). Với biến tần nguồn áp: U¹abm = (2√3/π)·ud ≈ 1,103·ud; U¹ab = (√6/π)·ud ≈ 0,78·ud; Uab = (√6/3)·ud ≈ 0,816·ud.',
+      parts: [
+        { label: 'a) Điện áp stato Us tại fs = 30 Hz', unit: 'V', answer: 136.8, tol: 2.0 },
+        { label: 'b) Biên độ sóng cơ bản U¹abm', unit: 'V', answer: 567.87, tol: 3.0 },
+        { label: 'c) Hiệu dụng sóng cơ bản U¹ab', unit: 'V', answer: 401.54, tol: 2.5 },
+        { label: 'd) Hiệu dụng toàn chuỗi Uab', unit: 'V', answer: 420.5, tol: 2.5 }
+      ],
+      steps: [
+        'a) Theo công thức (5.58), với tải quạt gió x = 2 ⇒ số mũ 1 + x/2 = 1 + 2/2 = 2.',
+        'Us = Usđm × (fs / fsđm)² = 380 × (30 / 50)² = 380 × 0,36 = 136,80 V.',
+        'b) Biên độ sóng điều hòa cơ bản điện áp dây (CT 5.60): U¹abm = (2√3 / π) × 515 ≈ 1,10266 × 515 ≈ 567,87 V.',
+        'c) Giá trị hiệu dụng sóng cơ bản (CT 5.61): U¹ab = (√6 / π) × 515 ≈ 0,77970 × 515 ≈ 401,54 V.',
+        'd) Giá trị hiệu dụng toàn chuỗi điện áp dây (CT 5.62): Uab = (√6 / 3) × 515 ≈ 0,81650 × 515 ≈ 420,50 V.'
+      ]
     }
   ];
 
@@ -436,6 +481,155 @@
             `ω0 = Utb / KΦđm = ${f(Utb, 2)} / ${f(Kphi, 1)} ≈ ${f(w0, 2)} rad/s.`,
             `ω = ${f(w0, 2)} − [${f(Rsum, 1)} / (${f(Kphi, 1)})²] × ${M} ≈ ${f(w, 2)} rad/s.`,
             `Rtđ = γ × R0 = ${f(gamma, 2)} × ${R0} = ${f(Rtd, 2)} Ω.`
+          ]
+        };
+      }
+    },
+    {
+      id: 'gen_b5_blt',
+      lesson: 5,
+      title: 'Dòng biên liên tục IBLT & điểm B(ωBLT, MBLT) (hệ XA–Đ)',
+      difficulty: 'Trung bình',
+      generate() {
+        const U = pick([110, 220, 440]);
+        const Ru = rnd(0.2, 0.8, 0.1);
+        const LuMh = pick([6, 8, 10, 12, 16]);
+        const Lu = LuMh / 1000;
+        const freq = pick([200, 250, 300, 400]);
+        const Tck = 1 / freq;
+        const Tu = Lu / Ru;
+        const gamma = rnd(0.25, 0.75, 0.05);
+        const Kphi = rnd(1.0, 2.2, 0.1);
+        const Inm = U / Ru;
+        const Iblt = (Inm * gamma * (1 - gamma) / (2 * Tu)) * Tck;
+        const wblt = (U * gamma) / Kphi - (Ru / Kphi) * Iblt;
+        const Mblt = Kphi * Iblt;
+        if (wblt <= 5) return this.generate();
+        return {
+          title: this.title,
+          lesson: this.lesson,
+          difficulty: this.difficulty,
+          prompt: `Hệ xung áp – động cơ DC có U = ${U} V, Rư = ${f(Ru, 1)} Ω, Lư = ${LuMh} mH, tần số f = ${freq} Hz, KΦđm = ${f(Kphi, 1)} V·s/rad. Xét tại độ rộng xung γ = ${f(gamma, 2)}. Hãy tính dòng biên liên tục IBLT, tốc độ góc biên ωBLT và mômen biên MBLT.`,
+          hint: 'Tư = Lư / Rư; Tck = 1 / f; Inm = U / Rư; IBLT = [Inm·γ(1 − γ) / (2Tư)]·Tck; ωBLT = γU / KΦđm − (Rư / KΦđm)·IBLT; MBLT = KΦđm·IBLT.',
+          parts: [
+            { label: 'Dòng biên liên tục IBLT', unit: 'A', answer: fx(Iblt, 2), tol: Math.max(0.2, Iblt * 0.025) },
+            { label: 'Tốc độ góc biên ωBLT', unit: 'rad/s', answer: fx(wblt, 2), tol: Math.max(0.8, wblt * 0.015) },
+            { label: 'Mômen biên MBLT', unit: 'N·m', answer: fx(Mblt, 2), tol: Math.max(0.3, Mblt * 0.025) }
+          ],
+          steps: [
+            `Tư = Lư / Rư = ${f(Lu, 4)} / ${f(Ru, 1)} = ${f(Tu, 4)} s; Tck = 1 / ${freq} = ${f(Tck, 5)} s; Inm = ${U} / ${f(Ru, 1)} = ${f(Inm, 1)} A.`,
+            `IBLT = [${f(Inm, 1)} × ${f(gamma, 2)} × ${f(1 - gamma, 2)} / (2 × ${f(Tu, 4)})] × ${f(Tck, 5)} ≈ ${f(Iblt, 2)} A.`,
+            `ωBLT = (${U} × ${f(gamma, 2)}) / ${f(Kphi, 1)} − (${f(Ru, 1)} / ${f(Kphi, 1)}) × ${f(Iblt, 2)} ≈ ${f(wblt, 2)} rad/s.`,
+            `MBLT = KΦđm × IBLT = ${f(Kphi, 1)} × ${f(Iblt, 2)} ≈ ${f(Mblt, 2)} N·m.`
+          ]
+        };
+      }
+    },
+    {
+      id: 'gen_b5_rotor_chopper',
+      lesson: 5,
+      title: 'Điều chỉnh trơn điện trở rôto bằng xung áp (tđ, tn, Rtđ)',
+      difficulty: 'Cơ bản',
+      generate() {
+        const R0 = rnd(2, 12, 0.5);
+        const Tms = pick([2, 4, 5, 10]);
+        const rho = pick([0.2, 0.25, 0.4, 0.5, 0.6, 0.75, 0.8]);
+        const td = Tms * rho;
+        const tn = Tms - td;
+        const Rtd = R0 * rho;
+        const freq = 1000 / Tms;
+        return {
+          title: this.title,
+          lesson: this.lesson,
+          difficulty: this.difficulty,
+          prompt: `Trong sơ đồ điều chỉnh xung điện trở mạch rôto động cơ KĐB 3 pha (CT 5.3), điện trở nối song song với khóa bán dẫn T1 là R0 = ${f(R0, 1)} Ω. Chu kỳ đóng cắt Tck = ${Tms} ms, thời gian đóng khóa tđ = ${f(td, 2)} ms. Tính thời gian ngắt tn, hệ số lấp đầy ρ = tđ/Tck, tần số đóng cắt f và điện trở tương đương Rtđ.`,
+          hint: 'tn = Tck − tđ; ρ = tđ / (tđ + tn) = tđ / Tck; f = 1 / Tck; Rtđ = ρ·R0.',
+          parts: [
+            { label: 'Thời gian ngắt khóa tn', unit: 'ms', answer: fx(tn, 2), tol: 0.05 },
+            { label: 'Hệ số lấp đầy ρ = tđ/Tck', unit: '', answer: fx(rho, 3), tol: 0.01 },
+            { label: 'Tần số đóng cắt f', unit: 'Hz', answer: fx(freq, 1), tol: 1 },
+            { label: 'Điện trở tương đương Rtđ', unit: 'Ω', answer: fx(Rtd, 2), tol: 0.08 }
+          ],
+          steps: [
+            `tn = Tck − tđ = ${Tms} − ${f(td, 2)} = ${f(tn, 2)} ms.`,
+            `ρ = tđ / Tck = ${f(td, 2)} / ${Tms} = ${f(rho, 3)}.`,
+            `f = 1 / (${Tms} × 10⁻³) = ${f(freq, 1)} Hz.`,
+            `Rtđ = ρ × R0 = ${f(rho, 3)} × ${f(R0, 1)} = ${f(Rtd, 2)} Ω.`
+          ]
+        };
+      }
+    },
+    {
+      id: 'gen_b5_ac_loss_pole',
+      lesson: 5,
+      title: 'Điều chỉnh điện áp, tổn thất trượt ΔPs & đổi nối Δ → YY / Y → YY',
+      difficulty: 'Trung bình',
+      generate() {
+        const Mth = rnd(120, 360, 20);
+        const ubRatio = pick([0.6, 0.7, 0.75, 0.8, 0.85]);
+        const Mthu = Mth * ubRatio * ubRatio;
+        const f1 = 50;
+        const p = pick([2, 3]);
+        const w1 = (2 * Math.PI * f1) / p;
+        const s = pick([0.1, 0.15, 0.2, 0.25, 0.3]);
+        const Mc = rnd(40, 120, 10);
+        const dPs = Mc * w1 * s;
+        const mode = pick(['DY', 'YY']);
+        const MthAfter = mode === 'DY' ? (2 * Mth) / 3 : 2 * Mth;
+        const modeLabel = mode === 'DY' ? 'Δ → YY' : 'Y → YY';
+        return {
+          title: this.title,
+          lesson: this.lesson,
+          difficulty: this.difficulty,
+          prompt: `Một động cơ KĐB 3 pha có f1 = 50 Hz, p = ${p}, mômen tới hạn tự nhiên Mth = ${Mth} N·m. (a) Giảm điện áp stato còn Ub = ${f(ubRatio, 2)}·Uđm thì Mth,u bằng bao nhiêu? (b) Khi chạy với tải Mc = ${Mc} N·m ở độ trượt s = ${f(s, 2)}, tổn thất công suất trượt ΔPs là bao nhiêu? (c) Nếu đổi nối dây quấn kiểu ${modeLabel} (giữ nguyên điện áp nguồn), mômen tới hạn mới Mth,YY bằng bao nhiêu?`,
+          hint: 'Mth,u = Mth·(Ub/Uđm)² (CT 5.1); ω1 = 2πf1/p; ΔPs = Mc·ω1·s (CT 5.4); đổi Δ→YY: Mth,YY = (2/3)·Mth, còn Y→YY: Mth,YY = 2·Mth.',
+          parts: [
+            { label: 'a) Mômen tới hạn khi giảm áp Mth,u', unit: 'N·m', answer: fx(Mthu, 2), tol: Math.max(1.5, Mthu * 0.02) },
+            { label: 'b) Tổn thất công suất trượt ΔPs', unit: 'W', answer: fx(dPs, 1), tol: Math.max(10, dPs * 0.02) },
+            { label: `c) Mômen tới hạn sau đổi nối (${modeLabel})`, unit: 'N·m', answer: fx(MthAfter, 2), tol: Math.max(1.5, MthAfter * 0.02) }
+          ],
+          steps: [
+            `a) Theo (5.1): Mth,u = ${Mth} × (${f(ubRatio, 2)})² = ${f(Mthu, 2)} N·m.`,
+            `b) ω1 = 2π × 50 / ${p} ≈ ${f(w1, 2)} rad/s ⇒ ΔPs = Mc·ω1·s = ${Mc} × ${f(w1, 2)} × ${f(s, 2)} ≈ ${f(dPs, 1)} W.`,
+            mode === 'DY'
+              ? `c) Đổi nối Δ → YY (CT 5.18): tốc độ tăng gấp đôi, sth không đổi, Mth,YY = (2/3)·Mth = (2/3) × ${Mth} ≈ ${f(MthAfter, 2)} N·m.`
+              : `c) Đổi nối Y → YY (CT 5.20): tốc độ tăng gấp đôi, sth không đổi, Mth,YY = 2·Mth = 2 × ${Mth} = ${f(MthAfter, 2)} N·m.`
+          ]
+        };
+      }
+    },
+    {
+      id: 'gen_b5_vsi_freq',
+      lesson: 5,
+      title: 'Luật điều chỉnh U/f (CT 5.58) & điện áp biến tần nguồn áp',
+      difficulty: 'Khá',
+      generate() {
+        const Usdm = pick([220, 380]);
+        const fdm = 50;
+        const fs = pick([20, 25, 30, 35, 40]);
+        const x = pick([0, 1, 2]);
+        const xName = x === 0 ? 'mômen hằng số (x = 0)' : x === 1 ? 'tuyến tính (x = 1)' : 'quạt gió/bơm li tâm (x = 2)';
+        const exp = 1 + x / 2;
+        const Us = Usdm * Math.pow(fs / fdm, exp);
+        const ud = pick([300, 400, 515, 540, 600]);
+        const Uab1 = (Math.sqrt(6) / Math.PI) * ud;
+        const Uab = (Math.sqrt(6) / 3) * ud;
+        return {
+          title: this.title,
+          lesson: this.lesson,
+          difficulty: this.difficulty,
+          prompt: `Động cơ KĐB 3 pha (Usđm = ${Usdm} V, fsđm = 50 Hz) kéo tải ${xName}, được điều chỉnh tần số xuống fs = ${fs} Hz giữ khả năng quá tải mômen không đổi. Sau đó xét bộ biến tần nguồn áp có ud = ${ud} V. Tính điện áp stato Us yêu cầu, điện áp dây hiệu dụng sóng cơ bản U¹ab và hiệu dụng toàn chuỗi Uab.`,
+          hint: 'Us = Usđm·(fs/fsđm)^(1 + x/2) (CT 5.58); U¹ab = (√6/π)·ud ≈ 0,78·ud (CT 5.61); Uab = (√6/3)·ud ≈ 0,816·ud (CT 5.62).',
+          parts: [
+            { label: `Điện áp stato Us tại ${fs} Hz`, unit: 'V', answer: fx(Us, 2), tol: Math.max(1.5, Us * 0.02) },
+            { label: 'Hiệu dụng sóng cơ bản U¹ab', unit: 'V', answer: fx(Uab1, 2), tol: 2.5 },
+            { label: 'Hiệu dụng toàn chuỗi Uab', unit: 'V', answer: fx(Uab, 2), tol: 2.5 }
+          ],
+          steps: [
+            `Số mũ theo (5.58): 1 + x/2 = 1 + ${x}/2 = ${f(exp, 1)}.`,
+            `Us = ${Usdm} × (${fs} / 50)^${f(exp, 1)} ≈ ${f(Us, 2)} V.`,
+            `Theo (5.61): U¹ab = (√6 / π) × ${ud} ≈ 0,7797 × ${ud} ≈ ${f(Uab1, 2)} V.`,
+            `Theo (5.62): Uab = (√6 / 3) × ${ud} ≈ 0,8165 × ${ud} ≈ ${f(Uab, 2)} V.`
           ]
         };
       }
