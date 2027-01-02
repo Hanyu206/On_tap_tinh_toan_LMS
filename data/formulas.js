@@ -82,6 +82,18 @@ window.FORMULA_SECTIONS = [
         desc: "Quy đổi: I* = I/Iđm; M* = M/Mđm; Φ* = Φ/Φđm; R* = R/Rcb; ω* = ω/ω0.",
         vars: ["Rcb: điện trở cơ bản (Ω)"],
         tags: ["tương đối", "Rcb"]
+      },
+      {
+        id: "f1_8",
+        name: "Trạng thái động cơ & máy phát (4 góc phần tư)",
+        eq: `Động cơ: M · ω &gt; 0 &nbsp;&nbsp;|&nbsp;&nbsp; Máy phát: M · ω &lt; 0`,
+        desc: "Xác định nhanh trên mặt phẳng [M, ω] dựa vào dấu của mômen M và tốc độ ω.",
+        vars: [
+          "Góc I (M > 0; ω > 0) & Góc III (M < 0; ω < 0): ĐỘNG CƠ (điện năng → cơ năng)",
+          "Góc II (M < 0; ω > 0) & Góc IV (M > 0; ω < 0): MÁY PHÁT (cơ năng → điện năng)"
+        ],
+        note: "Giáo trình tr.10 chữ gõ nhầm IV/V; xác định đúng theo hình vẽ 4 góc phần tư.",
+        tags: ["động cơ", "máy phát", "góc phần tư", "M", "omega", "hãm"]
       }
     ],
     table: {
@@ -92,8 +104,7 @@ window.FORMULA_SECTIONS = [
         ["Tăng Rf", "Không đổi", "Giảm (mềm dần)", "Giảm", "Giảm", "Hạn chế Ikđ, chỉnh dưới ωđm"],
         ["Giảm Φ (χ = Φđm/Φ)", "Tăng (χ lần)", "Giảm (1/χ²)", "Không đổi", "Giảm (1/χ)", "Điều chỉnh trên ωđm (P = const)"]
       ]
-    },
-    extraNote: "4 góc phần tư [M, ω]: Góc I (M>0, ω>0) & III (M<0, ω<0) là trạng thái ĐỘNG CƠ (M·ω > 0); Góc II (M<0, ω>0) & IV (M>0, ω<0) là trạng thái MÁY PHÁT (M·ω < 0). (Giáo trình tr.10 chữ gõ nhầm IV/V, đúng theo hình vẽ)."
+    }
   },
   {
     lesson: 2,
