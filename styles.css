@@ -1088,6 +1088,16 @@ input:focus, select:focus {
   overflow-x: auto;
   color: var(--text);
 }
+.eq-quad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px 18px;
+  line-height: 1.55;
+}
+.eq-quad-sub {
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
 .frac {
   display: inline-flex;
   flex-direction: column;

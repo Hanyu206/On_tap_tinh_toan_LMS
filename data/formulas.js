@@ -86,7 +86,7 @@ window.FORMULA_SECTIONS = [
       {
         id: "f1_8",
         name: "Trạng thái động cơ & máy phát (4 góc phần tư)",
-        eq: `Động cơ: M · ω &gt; 0 &nbsp;&nbsp;|&nbsp;&nbsp; Máy phát: M · ω &lt; 0`,
+        eq: `<div class="eq-quad"><div><div><strong>Động cơ:</strong> M · ω &gt; 0</div><div class="eq-quad-sub">M &gt; 0; ω &gt; 0 &nbsp;|&nbsp; M &lt; 0; ω &lt; 0</div></div><div><div><strong>Máy phát:</strong> M · ω &lt; 0</div><div class="eq-quad-sub">M &lt; 0; ω &gt; 0 &nbsp;|&nbsp; M &gt; 0; ω &lt; 0</div></div></div>`,
         desc: "Xác định nhanh trên mặt phẳng [M, ω] dựa vào dấu của mômen M và tốc độ ω.",
         vars: [
           "Góc I (M > 0; ω > 0) & Góc III (M < 0; ω < 0): ĐỘNG CƠ (điện năng → cơ năng)",
